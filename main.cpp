@@ -43,6 +43,16 @@ int main() {
     // std::cout << "\nDATA IS: \n" << receviedFileData;
 
     myExtension.erase(0, defaultPath.size());
+    if (myExtension.empty()) {
+      myExtension = defaultPath;
+      std::string newString;
+      for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >= 0;
+           i--) {
+        newString.push_back(myExtension[i]);
+      }
+      std::reverse(newString.begin(), newString.end());
+      myExtension = newString;
+    }
     // std::cout << myExtension << '\n';
     writeToFile(receviedFileData, myExtension);
   }
