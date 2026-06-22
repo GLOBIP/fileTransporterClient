@@ -11,12 +11,15 @@ using boost::asio::ip::tcp;
 int main() {
 
   std::string linia;
+  std::string Server_ip;
+  std::cout << "WPISZ IP SERVERA: ";
+  std::cin >> Server_ip;
+  std::cout << std::endl;
   boost::asio::io_context io_context;
   tcp::socket sockets(io_context);
   boost::asio::streambuf mystreambuf;
   tcp::resolver resolver(io_context);
-  tcp::resolver::results_type endpoints =
-      resolver.resolve("localhost", "15556");
+  tcp::resolver::results_type endpoints = resolver.resolve(Server_ip, "15556");
 
   boost::asio::connect(sockets, endpoints);
   std::string myExtension = "";
@@ -26,6 +29,9 @@ int main() {
   defaultPath.pop_back();
   std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
   bool reading{true};
+  std::string place_to_save;
+  std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
+  std::cin >> place_to_save;
   while (reading) {
     whatWithData(sockets, reading, buffData);
 
@@ -54,7 +60,7 @@ int main() {
       myExtension = newString;
     }
     // std::cout << myExtension << '\n';
-    writeToFile(receviedFileData, myExtension);
+    writeToFile(receviedFileData, myExtension, place_to_save);
   }
   myExtension.pop_back();
   // std::cout << std::endl << "MOJ PLIK TO " << myExtension << std::endl;

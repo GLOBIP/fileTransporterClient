@@ -9,7 +9,8 @@ void whatWithData(boost::asio::ip::tcp::socket &sockets, bool &reading,
                   std::string &mydata);
 std::string readConentFile(boost::asio::ip::tcp::socket &mysocket,
                            std::string &linia, std::string &mydata);
-void writeToFile(std::string &data, std::string &extension);
+void writeToFile(std::string &data, std::string &extension,
+                 std::string placesave);
 void sendGive_files(boost::asio::ip::tcp::socket &socket);
 void sendRequestExtension(boost::asio::ip::tcp::socket &socket);
 void readExtension(boost::asio::ip::tcp::socket &mysocket,
