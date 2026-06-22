@@ -1,0 +1,17 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-g",
+      "-I",
+      "/home/kamil/boostasio/boost_1_82_0",
+      "-c",
+      "-o",
+      "main.o",
+      "main.cpp"
+    ],
+    "directory": "/home/kamil/Dokumenty/fileTransporterClient",
+    "file": "/home/kamil/Dokumenty/fileTransporterClient/main.cpp",
+    "output": "/home/kamil/Dokumenty/fileTransporterClient/main.o"
+  }
+]

@@ -1,0 +1,53 @@
+#include "CLIENT.h"
+#include "boost/asio/streambuf.hpp"
+#include <boost/asio.hpp>
+#include <cstddef>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using boost::asio::ip::tcp;
+
+int main() {
+
+  std::string linia;
+  boost::asio::io_context io_context;
+  tcp::socket sockets(io_context);
+  boost::asio::streambuf mystreambuf;
+  tcp::resolver resolver(io_context);
+  tcp::resolver::results_type endpoints =
+      resolver.resolve("localhost", "15556");
+
+  boost::asio::connect(sockets, endpoints);
+  std::string myExtension = "";
+  std::string buffData;
+  std::string defaultPath;
+  defaultPath = readDefaultPath(sockets, buffData);
+  defaultPath.pop_back();
+  std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
+  bool reading{true};
+  while (reading) {
+    whatWithData(sockets, reading, buffData);
+
+    if (reading == false)
+      break;
+
+    readExtension(sockets, myExtension, buffData);
+    myExtension.pop_back();
+    // std::cout << "\nkoniec CZYTANIE EXTENSIONA: jego zawartość to \n"
+    //         << myExtension << std::endl;
+    std::string receviedFileData = readConentFile(sockets, linia, buffData);
+    for (int i = 0; i < 9; i++) {
+      receviedFileData.pop_back();
+    }
+    // std::cout << "\nDATA IS: \n" << receviedFileData;
+
+    myExtension.erase(0, defaultPath.size());
+    // std::cout << myExtension << '\n';
+    writeToFile(receviedFileData, myExtension);
+  }
+  myExtension.pop_back();
+  // std::cout << std::endl << "MOJ PLIK TO " << myExtension << std::endl;
+
+  return 0;
+}
