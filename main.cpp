@@ -25,17 +25,20 @@ int main() {
   std::string myExtension = "";
   std::string buffData;
   std::string defaultPath;
-  defaultPath = readDefaultPath(sockets, buffData);
-  defaultPath.pop_back();
-  std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
-  bool reading{true};
+  // defaultPath = readDefaultPath(sockets, buffData);
+  // defaultPath.pop_back();
+  // std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
+  short reading{2};
+  readExtension(sockets, myExtension, buffData);
+  myExtension.pop_back();
+  std::cout << myExtension << '\n';
   std::string place_to_save;
   // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
   // std::cin >> place_to_save;
-  while (reading) {
+  while (reading >= 1) {
     whatWithData(sockets, reading, buffData);
 
-    if (reading == false)
+    if (reading == 0)
       break;
 
     // readExtension(sockets, myExtension, buffData);
@@ -43,11 +46,14 @@ int main() {
     // std::cout << "\nkoniec CZYTANIE EXTENSIONA: jego zawartość to \n"
     //         << myExtension << std::endl;
     std::string receviedFileData = readConentFile(sockets, linia, buffData);
+    for (int i = 0; i < 9; i++) {
+      receviedFileData.pop_back();
+    }
     std::cout << receviedFileData;
-    // for (int i = 0; i < 9; i++) {
-    // receviedFileData.pop_back();
-    //}
-    // std::cout << "\nDATA IS: \n" << receviedFileData;
+    //   for (int i = 0; i < 9; i++) {
+    //   receviedFileData.pop_back();
+    //  }
+    //   std::cout << "\nDATA IS: \n" << receviedFileData;
     /*
         myExtension.erase(0, defaultPath.size());
         if (myExtension.empty()) {

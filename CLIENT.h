@@ -5,7 +5,7 @@ using boost::asio::ip::tcp;
 std::string readData(tcp::socket &mysocket);
 std::string readDefaultPath(boost::asio::ip::tcp::socket &sockets,
                             std::string &mydata);
-void whatWithData(boost::asio::ip::tcp::socket &sockets, bool &reading,
+void whatWithData(boost::asio::ip::tcp::socket &sockets, short &reading,
                   std::string &mydata);
 std::string readConentFile(boost::asio::ip::tcp::socket &mysocket,
                            std::string &linia, std::string &mydata);

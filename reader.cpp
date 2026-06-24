@@ -56,7 +56,7 @@ sendData.pop_back();
   return sendData;
 }
 
-void whatWithData(boost::asio::ip::tcp::socket &sockets, bool &reading,
+void whatWithData(boost::asio::ip::tcp::socket &sockets, short &reading,
                   std::string &mydata) {
   boost::system::error_code ignored_error;
   // std::string mydata;
