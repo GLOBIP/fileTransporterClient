@@ -30,7 +30,8 @@ int main() {
   // std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
   short reading{2};
   defaultPath = readDefaultPath(sockets, buffData);
-  std::cout << "OUR DEFOULT PATH IS : " << defaultPath;
+  defaultPath.pop_back();
+  // std::cout << "OUR DEFOULT PATH IS : " << defaultPath;
   while (reading != 4) {
     whatWithData(sockets, reading, buffData);
 
@@ -38,7 +39,9 @@ int main() {
       break;
     readExtension(sockets, myExtension, buffData);
     myExtension.pop_back();
-    std::cout << myExtension << '\n';
+    std::cout << "MOJE EXTENSION TO " << myExtension << '\n';
+    myExtension.erase(0, defaultPath.size());
+    std::cout << "PO ERASNIECIU : " << myExtension << '\n';
     std::string place_to_save;
     // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
     // std::cin >> place_to_save;
@@ -60,25 +63,24 @@ int main() {
       for (int i = 0; i < 9; i++) {
         receviedFileData.pop_back();
       }
-      std::cout << receviedFileData;
-      //   for (int i = 0; i < 9; i++) {
-      //   receviedFileData.pop_back();
-      //  }
-      //   std::cout << "\nDATA IS: \n" << receviedFileData;
+      // std::cout << receviedFileData;
       /*
-          myExtension.erase(0, defaultPath.size());
-          if (myExtension.empty()) {
-            myExtension = defaultPath;
-            std::string newString;
-            for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >=
-         0; i--) { newString.push_back(myExtension[i]);
-            }
-            std::reverse(newString.begin(), newString.end());
-            myExtension = newString;
-          }
-          // std::cout << myExtension << '\n';
-          writeToFile(receviedFileData, myExtension, place_to_save);
-                      */
+            myExtension.erase(0, defaultPath.size());
+            std::cout << "PO ERASNIECIU : " << myExtension << '\n';*/
+      /*
+if (myExtension.empty()) {
+myExtension = defaultPath;
+std::string newString;
+for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >= 0;
+i--) {
+newString.push_back(myExtension[i]);
+}
+std::reverse(newString.begin(), newString.end());
+myExtension = newString;
+}*/
+
+      // place_to_save = "/home/kamil/Dokumenty/fileTransporterClient/DATA/";
+      // writeToFile(receviedFileData, myExtension, place_to_save);
     }
   }
   // myExtension.pop_back();
