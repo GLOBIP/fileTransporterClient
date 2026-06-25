@@ -33,6 +33,7 @@ int main() {
   defaultPath.pop_back();
   // std::cout << "OUR DEFOULT PATH IS : " << defaultPath;
   while (reading != 4) {
+    std::ofstream file2Write;
     whatWithData(sockets, reading, buffData);
 
     if (reading == 4)
@@ -46,7 +47,6 @@ int main() {
     // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
     // std::cin >> place_to_save;
 
-    std::ofstream file2Write;
     while (reading >= 1) {
       whatWithData(sockets, reading, buffData);
       if (reading == 0 || reading == 4)
@@ -65,8 +65,8 @@ int main() {
         receviedFileData.pop_back();
       }
       place_to_save = "/home/kamil/Dokumenty/fileTransporterClient/DATA/";
-      writeToFile(receviedFileData, myExtension,
-                  place_to_save); // PROBLEM IS CLOSING FILE
+      writeToFile(receviedFileData, myExtension, place_to_save,
+                  file2Write); // PROBLEM IS CLOSING FILE
     }
     file2Write.close(); // PROBLEM
   }

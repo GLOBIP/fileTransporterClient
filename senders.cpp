@@ -5,7 +5,7 @@
 #include <iostream>
 #include <string>
 void writeToFile(std::string &data, std::string &extension,
-                 std::string place_to_save) {
+                 std::string place_to_save, std::ofstream &fileWrite) {
   std::string path2Save = place_to_save;
   std::string filename = "";
   std::string directoryname = extension;
@@ -19,9 +19,12 @@ void writeToFile(std::string &data, std::string &extension,
     path2Save += directoryname;
     std::cout << "ZAPISUJEMY: " << path2Save << std::endl;
 
-    std::ofstream fileWrite(path2Save, std::ofstream::app);
+    // std::ofstream fileWrite(path2Save, std::ofstream::app);
+    if (!fileWrite.is_open()) {
+      fileWrite.open(path2Save);
+    }
     fileWrite << data;
-    fileWrite.close(); // PROBLEM
+    // fileWrite.close(); // PROBLEM
     std::cout << "SAVED FILE! DO PLIKU " << path2Save << std::endl;
 
     return;
@@ -44,9 +47,12 @@ void writeToFile(std::string &data, std::string &extension,
   path2Save += filename;
   std::cout << "ZAPIS DO PLIKU: " << path2Save << '\n';
 
-  std::ofstream fileWrite(path2Save, std::ofstream::app);
+  // std::ofstream fileWrite(path2Save, std::ofstream::app);
+  if (!fileWrite.is_open()) {
+    fileWrite.open(path2Save);
+  }
   fileWrite << data;
-  fileWrite.close(); // PROBLEM
+  // fileWrite.close(); // PROBLEM
 
   /*path2Save += extension;
   if (std::filesystem::exists(path2Save)) {
