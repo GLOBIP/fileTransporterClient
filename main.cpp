@@ -29,8 +29,11 @@ int main() {
   // defaultPath.pop_back();
   // std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
   short reading{2};
+  defaultPath = readDefaultPath(sockets, buffData);
+  std::cout << "OUR DEFOULT PATH IS : " << defaultPath;
   while (reading != 4) {
     whatWithData(sockets, reading, buffData);
+
     if (reading == 4)
       break;
     readExtension(sockets, myExtension, buffData);
