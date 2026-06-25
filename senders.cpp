@@ -4,7 +4,6 @@
 #include <fstream>
 #include <iostream>
 #include <string>
-
 void writeToFile(std::string &data, std::string &extension,
                  std::string place_to_save) {
   std::string path2Save = place_to_save;

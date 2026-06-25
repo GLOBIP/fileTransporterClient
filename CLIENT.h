@@ -1,5 +1,6 @@
 #include "boost/asio/ip/tcp.hpp"
 #include <boost/asio.hpp>
+#include <fstream>
 #include <string>
 using boost::asio::ip::tcp;
 std::string readData(tcp::socket &mysocket);

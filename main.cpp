@@ -45,9 +45,10 @@ int main() {
     std::string place_to_save;
     // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
     // std::cin >> place_to_save;
+
+    std::ofstream file2Write;
     while (reading >= 1) {
       whatWithData(sockets, reading, buffData);
-
       if (reading == 0 || reading == 4)
         break;
 
@@ -67,6 +68,7 @@ int main() {
       writeToFile(receviedFileData, myExtension,
                   place_to_save); // PROBLEM IS CLOSING FILE
     }
+    file2Write.close(); // PROBLEM
   }
   return 0;
 }
