@@ -29,46 +29,54 @@ int main() {
   // defaultPath.pop_back();
   // std::cout << "DEFAULTOWA PATHA TO " << defaultPath << '\n';
   short reading{2};
-  readExtension(sockets, myExtension, buffData);
-  myExtension.pop_back();
-  std::cout << myExtension << '\n';
-  std::string place_to_save;
-  // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
-  // std::cin >> place_to_save;
-  while (reading >= 1) {
+  while (reading != 4) {
     whatWithData(sockets, reading, buffData);
-
-    if (reading == 0)
+    if (reading == 4)
       break;
+    readExtension(sockets, myExtension, buffData);
+    myExtension.pop_back();
+    std::cout << myExtension << '\n';
+    std::string place_to_save;
+    // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
+    // std::cin >> place_to_save;
+    while (reading >= 1) {
+      whatWithData(sockets, reading, buffData);
 
-    // readExtension(sockets, myExtension, buffData);
-    // myExtension.pop_back();
-    // std::cout << "\nkoniec CZYTANIE EXTENSIONA: jego zawartość to \n"
-    //         << myExtension << std::endl;
-    std::string receviedFileData = readConentFile(sockets, linia, buffData);
-    for (int i = 0; i < 9; i++) {
-      receviedFileData.pop_back();
-    }
-    std::cout << receviedFileData;
-    //   for (int i = 0; i < 9; i++) {
-    //   receviedFileData.pop_back();
-    //  }
-    //   std::cout << "\nDATA IS: \n" << receviedFileData;
-    /*
-        myExtension.erase(0, defaultPath.size());
-        if (myExtension.empty()) {
-          myExtension = defaultPath;
-          std::string newString;
-          for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >= 0;
-               i--) {
-            newString.push_back(myExtension[i]);
+      if (reading == 0 || reading == 4)
+        break;
+
+      // readExtension(sockets, myExtension, buffData);
+      // myExtension.pop_back();
+      // std::cout << "\nkoniec CZYTANIE EXTENSIONA: jego zawartość to \n"
+      //         << myExtension << std::endl;
+      std::string receviedFileData = readConentFile(sockets, linia, buffData);
+      if (receviedFileData.empty()) {
+        std::cout << "BUG , there should not be any data";
+        break;
+      }
+      for (int i = 0; i < 9; i++) {
+        receviedFileData.pop_back();
+      }
+      std::cout << receviedFileData;
+      //   for (int i = 0; i < 9; i++) {
+      //   receviedFileData.pop_back();
+      //  }
+      //   std::cout << "\nDATA IS: \n" << receviedFileData;
+      /*
+          myExtension.erase(0, defaultPath.size());
+          if (myExtension.empty()) {
+            myExtension = defaultPath;
+            std::string newString;
+            for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >=
+         0; i--) { newString.push_back(myExtension[i]);
+            }
+            std::reverse(newString.begin(), newString.end());
+            myExtension = newString;
           }
-          std::reverse(newString.begin(), newString.end());
-          myExtension = newString;
-        }
-        // std::cout << myExtension << '\n';
-        writeToFile(receviedFileData, myExtension, place_to_save);
-                    */
+          // std::cout << myExtension << '\n';
+          writeToFile(receviedFileData, myExtension, place_to_save);
+                      */
+    }
   }
   // myExtension.pop_back();
   //  std::cout << std::endl << "MOJ PLIK TO " << myExtension << std::endl;

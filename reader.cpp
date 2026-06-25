@@ -69,11 +69,16 @@ void whatWithData(boost::asio::ip::tcp::socket &sockets, short &reading,
   std::string fixed = std::move(myData);
 
   if (fixed.find("MORE_DATA<") != std::string::npos) {
-    reading = true;
+    reading = 1;
     // std::cout << "STILL MORE DATA";
   } else if (fixed.find("NO_DATA<") != std::string::npos) {
-    reading = false;
+    reading = 0;
     // std::cout << "STOP DATA";
+  } else if (fixed.find("PROGRAM_STILL<") != std::string::npos) {
+    reading = 3;
+  } else if (fixed.find("PROGRAM_END<") != std::string::npos) {
+
+    reading = 4;
   }
 
   // std::cout << "FIXED TO JEST whatwithDATA: " << fixed << std::endl;
