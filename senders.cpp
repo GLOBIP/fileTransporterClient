@@ -20,10 +20,10 @@ void writeToFile(std::string &data, std::string &extension,
     path2Save += directoryname;
     std::cout << "ZAPISUJEMY: " << path2Save << std::endl;
 
-    std::ofstream fileWrite(path2Save);
+    std::ofstream fileWrite(path2Save, std::ofstream::app);
     fileWrite << data;
-    fileWrite.close();
-    std::cout << "SAVED FILE! DO PLIKU " << extension << std::endl;
+    fileWrite.close(); // PROBLEM
+    std::cout << "SAVED FILE! DO PLIKU " << path2Save << std::endl;
 
     return;
   }
@@ -45,9 +45,9 @@ void writeToFile(std::string &data, std::string &extension,
   path2Save += filename;
   std::cout << "ZAPIS DO PLIKU: " << path2Save << '\n';
 
-  std::ofstream fileWrite(path2Save);
+  std::ofstream fileWrite(path2Save, std::ofstream::app);
   fileWrite << data;
-  fileWrite.close();
+  fileWrite.close(); // PROBLEM
 
   /*path2Save += extension;
   if (std::filesystem::exists(path2Save)) {

@@ -63,28 +63,22 @@ int main() {
       for (int i = 0; i < 9; i++) {
         receviedFileData.pop_back();
       }
-      // std::cout << receviedFileData;
-      /*
-            myExtension.erase(0, defaultPath.size());
-            std::cout << "PO ERASNIECIU : " << myExtension << '\n';*/
-      /*
-if (myExtension.empty()) {
-myExtension = defaultPath;
-std::string newString;
-for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >= 0;
-i--) {
-newString.push_back(myExtension[i]);
-}
-std::reverse(newString.begin(), newString.end());
-myExtension = newString;
-}*/
-
-      // place_to_save = "/home/kamil/Dokumenty/fileTransporterClient/DATA/";
-      // writeToFile(receviedFileData, myExtension, place_to_save);
+      place_to_save = "/home/kamil/Dokumenty/fileTransporterClient/DATA/";
+      writeToFile(receviedFileData, myExtension,
+                  place_to_save); // PROBLEM IS CLOSING FILE
     }
   }
-  // myExtension.pop_back();
-  //  std::cout << std::endl << "MOJ PLIK TO " << myExtension << std::endl;
-
   return 0;
 }
+/*
+ if (myExtension.empty()) {
+ myExtension = defaultPath;
+ std::string newString;
+ for (int i = myExtension.size() - 1; myExtension[i] != '/' && i >= 0;
+ i--) {
+ newString.push_back(myExtension[i]);
+ }
+ std::reverse(newString.begin(), newString.end());
+ myExtension = newString;
+ */
+// }
