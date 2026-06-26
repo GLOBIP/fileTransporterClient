@@ -52,29 +52,6 @@ void writeToFile(std::string &data, std::string &extension,
     fileWrite.open(path2Save);
   }
   fileWrite << data;
-  // fileWrite.close(); // PROBLEM
-
-  /*path2Save += extension;
-  if (std::filesystem::exists(path2Save)) {
-    int num{1};
-    std::string copyName = path2Save;
-    while (std::filesystem::exists(path2Save) &&
-           path2Save.find('.') != std::string::npos) {
-      path2Save = copyName;
-      int index = path2Save.find('.');
-      path2Save.insert(index, std::to_string(num));
-      num++;
-    }
-    if (path2Save.find('.') == std::string::npos) {
-      while (std::filesystem::exists(path2Save)) {
-        path2Save = copyName;
-        std::string number = std::to_string(num);
-        path2Save += number;
-        num++;
-      }
-    }
-  }
-*/
 }
 
 void sendGive_files(boost::asio::ip::tcp::socket &socket) {

@@ -32,6 +32,9 @@ int main() {
   defaultPath = readDefaultPath(sockets, buffData);
   defaultPath.pop_back();
   // std::cout << "OUR DEFOULT PATH IS : " << defaultPath;
+  std::cout << "PODAJ GDZIE ZAPISAĆ : ";
+  std::string place_to_save;
+  std::cin >> place_to_save;
   while (reading != 4) {
     std::ofstream file2Write;
     whatWithData(sockets, reading, buffData);
@@ -43,7 +46,6 @@ int main() {
     std::cout << "MOJE EXTENSION TO " << myExtension << '\n';
     myExtension.erase(0, defaultPath.size());
     std::cout << "PO ERASNIECIU : " << myExtension << '\n';
-    std::string place_to_save;
     // std::cout << "WHERE TO SAVE? (PUT DIRECTORY NOT FILE): ";
     // std::cin >> place_to_save;
 
@@ -64,11 +66,10 @@ int main() {
       for (int i = 0; i < 9; i++) {
         receviedFileData.pop_back();
       }
-      place_to_save = "/home/kamil/Dokumenty/fileTransporterClient/DATA/";
-      writeToFile(receviedFileData, myExtension, place_to_save,
-                  file2Write); // PROBLEM IS CLOSING FILE
+      // place_to_save = "/home/kamil/Dokumenty/fileTransporterClient/DATA/";
+      writeToFile(receviedFileData, myExtension, place_to_save, file2Write);
     }
-    file2Write.close(); // PROBLEM
+    file2Write.close();
   }
   return 0;
 }
